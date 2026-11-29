@@ -3,7 +3,8 @@
   --ink: #ecedf0;
   --muted: #868a93;
   --line: #24262c;
-  --accent: #1db954;   /* Spotify green */
+  --accent: #ffa500;   /* original orange */
+  --spotify: #1db954;  /* Spotify green, only for the Spotify name */
   --on-accent: #0a0b0e;
   --gutter: max(20px, 4vw);
   color-scheme: dark;
@@ -30,7 +31,7 @@ body {
 a { color: var(--ink); }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-.spotify { color: var(--accent); }
+.spotify { color: var(--spotify); }
 
 /* Top bar */
 .bar {
