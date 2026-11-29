@@ -6,7 +6,7 @@ Personal website for Kaan Karaoglu, hosted on GitHub Pages.
 
 - `index.html` — Single-page site
 - `css/styles.css` — Stylesheet
-- `js/main.js` — Works out the track lengths and toggles role details
+- `v2/` — Career tracklist design, served at /v2
 - `assets/` — Favicon and resume PDF
 
 ## Development
