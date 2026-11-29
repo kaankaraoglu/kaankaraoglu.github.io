@@ -7,42 +7,81 @@
         <meta name="viewport" content="width=device-width,initial-scale=1.0">
         <meta name="description" content="Personal space of a random individual.">
         <meta name="author" content="Kaan Karaoglu">
-        <meta name="theme-color" content="#0a0b0e">
+        <meta name="theme-color" content="#0b0c0e">
         <link rel="shortcut icon" href="assets/favicon/favicon.ico">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="css/styles.css">
     </head>
     <body>
-        <header class="bar mono">
-            <span>Kaan Karaoglu</span>
-            <span>Software Engineer</span>
-            <span><i class="dot" aria-hidden="true"></i>Stockholm <time id="clock">&nbsp;</time></span>
-        </header>
-        <main>
-            <section class="hero">
-                <p class="mono">Hiya!</p>
+        <main class="player">
+            <header>
+                <p class="eyebrow">Hiya!</p>
                 <h1>I'm Kaan<span>.</span></h1>
-            </section>
-            <div class="cols">
-                <div><span class="mono">Based in</span><p>Stockholm, Sweden<br>59.33° N, 18.07° E</p></div>
-                <div><span class="mono">Working at</span><p><span class="spotify">Spotify</span>, as a software engineer</p></div>
-                <div><span class="mono">Say hello</span><p><a href="mailto:kaankaraoglu@outlook.com">kaankaraoglu@outlook.com</a></p></div>
+                <p class="by">Backend engineer at <b>Spotify</b> · Stockholm</p>
+            </header>
+
+            <div class="controls">
+                <button class="play" id="play" aria-label="Show current role" aria-controls="role-3">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path id="play-icon" d="M7 4l14 8-14 8z"/></svg>
+                </button>
+                <p>Knock yourself out 🤘</p>
+                <nav class="ext">
+                    <a href="mailto:kaankaraoglu@outlook.com">Say hello</a>
+                    <a href="https://github.com/kaankaraoglu" target="_blank" rel="noopener">GitHub ↗</a>
+                    <a href="https://se.linkedin.com/in/kaan-karaoglu" target="_blank" rel="noopener">LinkedIn ↗</a>
+                </nav>
             </div>
-            <nav class="links">
-                <a href="https://github.com/kaankaraoglu" target="_blank" rel="noopener">GitHub <span class="mono">↗</span></a>
-                <a href="https://se.linkedin.com/in/kaan-karaoglu" target="_blank" rel="noopener">LinkedIn <span class="mono">↗</span></a>
-                <a href="assets/resume.pdf" target="_blank">Résumé <span class="mono">outdated, see LinkedIn ↗</span></a>
-            </nav>
+
+            <div class="head" aria-hidden="true"><span>#</span><span>Role</span><span>Years</span><span>⏱</span></div>
+
+            <!-- Each role is a track. Dates are YYYY-MM; leave data-end="now" for the current role.
+                 Track length (years:months) is worked out from the dates. -->
+            <ol class="tracks">
+                <li>
+                    <button class="row" aria-expanded="false" aria-controls="role-1" data-start="2017-04" data-end="2022-05">
+                        <span class="n"><span class="num">1</span><span class="tri">▶</span><span class="eq"><i></i><i></i><i></i></span></span>
+                        <span class="t"><b>System Developer</b><small>Subtonomy</small></span>
+                        <span class="yrs"></span><span class="dur"></span>
+                    </button>
+                    <div class="detail" id="role-1">
+                        Full-stack work on real-time distributed systems that processed hundreds of gigabytes of data a day, plus running and monitoring high-availability production servers.
+                        <div class="tags"><span>Java</span><span>Scala</span><span>Spark</span><span>Kafka</span><span>SQL</span></div>
+                    </div>
+                </li>
+                <li>
+                    <button class="row" aria-expanded="false" aria-controls="role-2" data-start="2022-05" data-end="">
+                        <span class="n"><span class="num">2</span><span class="tri">▶</span><span class="eq"><i></i><i></i><i></i></span></span>
+                        <span class="t"><b>Software Engineer</b><small>Volvo Cars</small></span>
+                        <span class="yrs"></span><span class="dur"></span>
+                    </button>
+                    <div class="detail" id="role-2">
+                        Built event-driven services and tooling for subscriptions and billing, and interviewed engineering candidates.
+                        <div class="tags"><span>Java</span><span>Spring Boot</span><span>Kafka</span><span>PostgreSQL</span><span>GraphQL</span><span>Elasticsearch</span></div>
+                    </div>
+                </li>
+                <li>
+                    <button class="row now" aria-expanded="false" aria-controls="role-3" data-start="" data-end="now">
+                        <span class="n"><span class="num">3</span><span class="tri">▶</span><span class="eq"><i></i><i></i><i></i></span></span>
+                        <span class="t"><b>Backend Engineer</b><small>Spotify</small></span>
+                        <span class="yrs"></span><span class="dur"></span>
+                    </button>
+                    <div class="detail" id="role-3">
+                        Current role, now playing.
+                    </div>
+                </li>
+            </ol>
+
+            <h2>Education</h2>
+            <ol class="tracks edu">
+                <li><div class="row"><span class="n"><span class="num">4</span></span><span class="t"><b>Software Development</b><small>KTH Royal Institute of Technology</small></span><span class="yrs"></span><span class="dur"></span></div></li>
+                <li><div class="row"><span class="n"><span class="num">5</span></span><span class="t"><b>BSc Computer Science</b><small>Goldsmiths, University of London</small></span><span class="yrs"></span><span class="dur"></span></div></li>
+            </ol>
+
+            <div class="bar"><span id="total">0:00</span><div class="track"><i id="progress"></i></div><span>now</span></div>
+            <p class="cap">Time in the industry, in years:months</p>
         </main>
-        <footer class="mono"><span>Knock yourself out 🤘</span><span>© 2026</span></footer>
-        <script>
-            (function () {
-                var el = document.getElementById('clock');
-                var fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Stockholm', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
-                (function tick() { el.textContent = fmt.format(new Date()); setTimeout(tick, 1000); })();
-            })();
-        </script>
+        <script src="js/main.js"></script>
     </body>
 </html>
