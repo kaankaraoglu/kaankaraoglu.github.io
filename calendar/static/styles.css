@@ -1,0 +1,137 @@
+/* Same look as kaankaraoglu.com. */
+body {
+  font-family: "Cal Sans", sans-serif;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  width: 50%;
+  color: white;
+  font-size: 1.7em;
+  line-height: 1.6;
+  margin: 12% auto;
+  background: #111;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  font-size: 1em;
+  font-weight: inherit;
+  margin: 0 0 1em;
+}
+
+p {
+  margin: 0;
+}
+
+a,
+button,
+summary {
+  color: orange;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+a:hover,
+button:hover,
+summary:hover {
+  color: dodgerblue;
+}
+
+button {
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+label {
+  display: block;
+}
+
+input {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid gray;
+  border-radius: 0;
+  width: 100%;
+  max-width: 14em;
+  margin: 0 0.5em 0.5em 0;
+}
+
+:focus-visible {
+  outline: 2px solid dodgerblue;
+  outline-offset: 4px;
+}
+
+.events {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.events li {
+  display: grid;
+  grid-template-columns: 6.5em 1fr;
+  gap: 0 1em;
+  margin-bottom: 0.8em;
+}
+
+.past {
+  opacity: 0.55;
+}
+
+.time,
+.note,
+.description {
+  color: #999;
+}
+
+.calendar,
+.note,
+details {
+  font-size: 0.7em;
+}
+
+.calendar {
+  margin-left: 0.4em;
+  color: orange;
+}
+
+.calendar.work {
+  color: #1DB954;
+}
+
+.description {
+  white-space: pre-line;
+}
+
+.error {
+  color: tomato;
+  font-size: 0.8em;
+}
+
+main > .note,
+main > .error {
+  margin-bottom: 1em;
+}
+
+.logout {
+  margin-top: 2em;
+  font-size: 0.7em;
+}
+
+@media (max-width: 768px) {
+  body {
+    width: auto;
+    max-width: 600px;
+    padding: 0 1.5rem;
+    font-size: clamp(1.1rem, 4vw, 1.7rem);
+    margin: 4rem auto;
+  }
+
+  .events li {
+    grid-template-columns: 1fr;
+  }
+}

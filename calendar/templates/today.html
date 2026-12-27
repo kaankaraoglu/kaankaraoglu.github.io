@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block head %}<meta http-equiv="refresh" content="300">{% endblock %}
+{% block main %}
+<h1>{{ now.strftime("%A") }}, {{ now.day }} {{ now.strftime("%B") }}.</h1>
+{% if sample %}<p class="note">These are sample events. Add your calendar links to see your own.</p>{% endif %}
+{% for name in failed %}
+<p class="error" role="alert">The {{ name }} calendar couldn't be updated, so events may be missing or old.</p>
+{% endfor %}
+{% if events %}
+<ul class="events">
+    {% for event in events %}
+    <li{% if not event.all_day and event.end <= now %} class="past"{% endif %}>
+        <span class="time">{{ event.time_label(day_start, day_end) }}</span>
+        <div>
+            <span class="title">{{ event.title }}</span>
+            <span class="calendar {{ event.calendar | lower }}">{{ event.calendar }}</span>
+            {% if event.location %}<p class="note">{{ event.location | urlize(target="_blank", rel="noopener noreferrer") }}</p>{% endif %}
+            {% if event.description %}
+            <details>
+                <summary>Details</summary>
+                <p class="description">{{ event.description | urlize(target="_blank", rel="noopener noreferrer") }}</p>
+            </details>
+            {% endif %}
+        </div>
+    </li>
+    {% endfor %}
+</ul>
+{% elif not failed %}
+<p>Nothing today. 🤘</p>
+{% endif %}
+<form class="logout" method="post" action="{{ url_for('logout') }}"><button type="submit">Sign out</button></form>
+{% endblock %}

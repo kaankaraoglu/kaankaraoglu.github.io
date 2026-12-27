@@ -10,3 +10,9 @@ Thumbs.db
 
 # Dependencies
 node_modules/
+
+# Calendar page: secrets and local data
+.env
+calendar/data/
+__pycache__/
+.pytest_cache/
